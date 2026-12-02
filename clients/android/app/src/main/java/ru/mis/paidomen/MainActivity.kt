@@ -41,7 +41,7 @@ class MainActivity : Activity() {
         webView = WebView(this)
         root.addView(progress, LinearLayout.LayoutParams.MATCH_PARENT, 6)
         root.addView(status)
-        root.addView(webView, LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f)
+        root.addView(webView, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
 
         webView.settings.apply {

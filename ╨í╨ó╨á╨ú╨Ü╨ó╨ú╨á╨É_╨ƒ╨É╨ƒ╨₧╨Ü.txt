@@ -1,0 +1,13 @@
+МИС Поликлиника — структура
+index.php — публичная главная
+install.php — первичная установка (удалить после установки)
+login.php / logout.php — вход/выход
+staff.php — рабочее место сотрудников и все модули
+patient.php — кабинет пациента
+document.php / download.php — просмотр и скачивание PDF
+actions/ — обработчики форм
+app/ — bootstrap, безопасность и общие функции
+assets/css, assets/js, assets/icons, assets/img — интерфейс и графика
+storage/data/ — JSON-файлы базы данных (закрыты от HTTP)
+storage/documents/ — PDF и документы (закрыты от HTTP)
+storage/tmp/ — временные данные и ограничение попыток входа

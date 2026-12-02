@@ -1,0 +1,30 @@
+# Local secrets
+/config/database.php
+/config/mail.local.php
+/config/*.local.php
+/.env
+/.env.*
+
+# Runtime data and private uploads
+/storage/*
+!/storage/.htaccess
+!/storage/.keep
+!/storage/README_ДАННЫЕ.txt
+
+# Desktop client outputs
+/clients/desktop/node_modules/
+/clients/desktop/dist/
+/clients/desktop/package-lock.json
+
+# Android build outputs
+/clients/android/.gradle/
+/clients/android/local.properties
+/clients/android/**/build/
+/clients/android/*.jks
+/clients/android/*.keystore
+
+# Editors and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,17 @@
+{
+  "name": "МИС PAI-DOMEN",
+  "short_name": "PAI-DOMEN",
+  "start_url": "index.php",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#078447",
+  "icons": [
+    {
+      "src": "assets/icons/med-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "description": "Медицинская информационная система PAI-DOMEN"
+}

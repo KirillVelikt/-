@@ -1,0 +1,5 @@
+<?php
+require_once __DIR__.'/app/bootstrap.php';$staff=require_staff(['admin']);
+if(!db_ready()){http_response_code(503);exit('База данных недоступна.');}
+$pdo=db();$rows=$pdo->query('SELECT collection,record_key,sort_order,payload FROM mis_records ORDER BY collection,sort_order,id')->fetchAll();$bundle=['exported_at'=>date('c'),'app_version'=>APP_VERSION,'format'=>'PAI-DOMEN-DB-EXPORT-1','records'=>[]];foreach($rows as $r){$bundle['records'][]=['collection'=>$r['collection'],'key'=>$r['record_key'],'order'=>(int)$r['sort_order'],'payload'=>json_decode($r['payload'],true)];}
+audit('database.exported','database',count($rows),'staff',$staff['id']);$json=json_encode($bundle,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR);$gz=gzencode($json,9);if($gz===false)throw new RuntimeException('Не удалось создать архив.');header('Content-Type: application/gzip');header('Content-Disposition: attachment; filename="pai-domen-db-backup-'.date('Ymd-His').'.json.gz"');header('Content-Length: '.strlen($gz));header('Cache-Control: no-store');echo $gz;exit;

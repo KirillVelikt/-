@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /login.php
+Disallow: /staff.php
+Disallow: /patient.php
+Disallow: /document.php
+Disallow: /download.php
+Disallow: /actions/
+Disallow: /storage/

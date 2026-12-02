@@ -1,0 +1,1 @@
+Набор локальных SVG-иконок МИС: check, patient, doctor, document, pdf, calendar, laboratory, pharmacy, hospital, folder, shield, download. Файлы можно подключать через <img src="assets/icons/ui/patient.svg" alt="Пациент">.

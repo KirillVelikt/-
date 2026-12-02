@@ -257,8 +257,10 @@ class MainActivity : Activity() {
         val restoredToOurHttpsSite = restored != null && restoredUrl != null &&
             restoredUrl.scheme.equals("https", true) && isOwnedHost(restoredUrl)
 
-        // A saved about:blank/error page must not keep the app permanently white.
-        if (!restoredToOurHttpsSite) {
+        // Reload restored internal pages: WebView can preserve the URL while restoring a blank/stale document.
+        if (restoredToOurHttpsSite) {
+            webView.reload()
+        } else {
             webView.loadUrl(homeUrl)
         }
     }

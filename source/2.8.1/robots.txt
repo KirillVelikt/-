@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /config/
+Disallow: /storage/
+Disallow: /database/
+Disallow: /actions/
+Disallow: /app/
+Disallow: /install.php

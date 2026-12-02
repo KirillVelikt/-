@@ -1,6 +1,6 @@
 {
   "name": "pai-domen-desktop",
-  "version": "0.1.0",
+  "version": "2.8.1",
   "private": true,
   "description": "Desktop shell for the PAI-DOMEN web platform",
   "main": "main.cjs",

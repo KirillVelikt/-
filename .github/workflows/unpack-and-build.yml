@@ -11,38 +11,58 @@ permissions:
   contents: write
 
 jobs:
-  unpack:
+  unpack-and-check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Check source archive
+        run: |
+          test -s releases/PAI_DOMEN_SITE_2.8.1_GITHUB_SOURCE.zip
+          unzip -t releases/PAI_DOMEN_SITE_2.8.1_GITHUB_SOURCE.zip
+
       - name: Extract source files into repository
         run: |
           unzip -oq releases/PAI_DOMEN_SITE_2.8.1_GITHUB_SOURCE.zip -d .
           rm -f releases/PAI_DOMEN_SITE_2.8.1_GITHUB_SOURCE.zip
           rmdir releases 2>/dev/null || true
+
       - name: Commit unpacked source
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if ! git diff --cached --quiet; then
-            git commit -m "Extract PAI-DOMEN 2.8.1 source into repository"
+            git commit -m "Import complete PAI-DOMEN 2.8.1 source"
             git push
           fi
+
       - name: PHP syntax check
         run: |
           sudo apt-get update
           sudo apt-get install -y php-cli
-          find . -type f -name "*.php" -print0 | xargs -0 -r -n1 php -l
+          find . -type f -name "*.php" -not -path "./.git/*" -print0 | xargs -0 -r -n1 php -l
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
       - name: Build Android debug APK
         working-directory: clients/android
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y openjdk-17-jdk
-          gradle --version
-          gradle assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon
+
       - name: Upload APK
         if: always() && hashFiles('clients/android/app/build/outputs/apk/debug/*.apk') != ''
         uses: actions/upload-artifact@v4

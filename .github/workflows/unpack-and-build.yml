@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "releases/PAI_DOMEN_SITE_2.8.1_GITHUB_SOURCE.zip"
+      - "PAI_DOMEN_SITE_2.8.1_GITHUB_SOURCE.zip"
       - ".github/workflows/unpack-and-build.yml"
 
 permissions:
@@ -18,16 +18,15 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Check source archive
+      - name: Validate source archive
         run: |
-          test -s releases/PAI_DOMEN_SITE_2.8.1_GITHUB_SOURCE.zip
-          unzip -t releases/PAI_DOMEN_SITE_2.8.1_GITHUB_SOURCE.zip
+          test -s PAI_DOMEN_SITE_2.8.1_GITHUB_SOURCE.zip
+          unzip -t PAI_DOMEN_SITE_2.8.1_GITHUB_SOURCE.zip
 
       - name: Extract source files into repository
         run: |
-          unzip -oq releases/PAI_DOMEN_SITE_2.8.1_GITHUB_SOURCE.zip -d .
-          rm -f releases/PAI_DOMEN_SITE_2.8.1_GITHUB_SOURCE.zip
-          rmdir releases 2>/dev/null || true
+          unzip -oq PAI_DOMEN_SITE_2.8.1_GITHUB_SOURCE.zip -d .
+          rm -f PAI_DOMEN_SITE_2.8.1_GITHUB_SOURCE.zip
 
       - name: Commit unpacked source
         run: |

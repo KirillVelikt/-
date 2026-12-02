@@ -1,0 +1,13 @@
+/config/database.php
+/config/mail.local.php
+/.env
+/storage/*
+!/storage/.htaccess
+!/storage/.keep
+/clients/android/.gradle/
+/clients/android/local.properties
+/clients/android/app/build/
+/clients/android/*.jks
+/clients/desktop/node_modules/
+/clients/desktop/dist/
+/clients/desktop/build/
